@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: azure-disk-pv
+spec:
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  csi:
+    driver: disk.csi.azure.com
+    volumeHandle: "/subscriptions/5e377e2e-7f2f-451e-aac8-eb8e580f7be4/resourcegroups/ashu-aks-rg/providers/Microsoft.Compute/disks/diskforashupod"
+    fsType: ext4
